@@ -16,7 +16,10 @@ export const NAWAZ_CONTENT = {
     secondLine: 'WAZ',
     fullName: 'Nawaz',
     tagline: 'Infamous Lectic',
-    email: 'nawaz@infamouslectic.example',
+    phone: '+39 339 335 7063',
+    instagramHandle: '@infamous.lectic',
+    instagramUrl: 'https://www.instagram.com/infamous.lectic/',
+    email: 'infamouslectic@gmail.com',
   },
   navigation: [
     { id: 'services' as const, label: 'services' },
@@ -35,12 +38,10 @@ export const NAWAZ_CONTENT = {
     },
   },
   aboutPage: {
-    heading: 'About me',
-    lead: 'Nawaz — Photographer & Visual Storyteller behind Infamous Lectic.',
-    bio: [
-      'This section is linked from the "About me" block on the landing page and styled in the exact #FEF4E4 cream and #313030 charcoal palette.',
-      'Replace this sample biography with Nawaz’s personal story, artistic philosophy, cities worked in, and exhibition history.',
-    ],
+    heading: 'ABOUT',
+    contactHeadingLines: ['Contact', 'Me'] as const,
+    bioText:
+      "I'm Nawaz, a Photographer with a fascination for the unconventional. My work moves between portraiture, events, documentary, theatre, graduations, and creative photography. I enjoy experimenting with different styles, playing with light and composition, and finding new ways to tell stories through images. Sometimes it's carefully crafted, sometimes it's spontaneous, and sometimes it's a little strange. That's the point. I believe photography doesn't have to fit into a single box. I'm drawn to the beautiful, the chaotic, the candid, the dramatic, and everything in between. Whether I'm documenting a moment as it unfolds or building an idea from scratch, I like approaching every project with curiosity and a willingness to try something different. Eclectic by nature, with a restless eye for the unusual and a passion for creating something different.",
   },
   servicesPage: {
     heading: 'services',

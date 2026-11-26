@@ -10,15 +10,13 @@ import {
 } from '../utils/contactValidation';
 
 interface SubPagesProps {
-  activePage: Exclude<PageId, 'home'>;
+  activePage: Exclude<PageId, 'home' | 'about'>;
   onNavigate: (page: PageId) => void;
 }
 
 export function SubPages({ activePage, onNavigate }: SubPagesProps) {
   const {
     photographer,
-    images,
-    aboutPage,
     servicesPage,
     testimonialsPage,
     workPage,
@@ -76,47 +74,6 @@ export function SubPages({ activePage, onNavigate }: SubPagesProps) {
           {photographer.fullName} · {photographer.tagline}
         </span>
       </div>
-
-      {activePage === 'about' && (
-        <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <div className="aspect-[6/5] w-full overflow-hidden bg-[#E7DEC8]">
-              <img
-                src={images.aboutPortrait.src}
-                alt={images.aboutPortrait.alt}
-                className="h-full w-full object-cover object-top grayscale"
-              />
-            </div>
-          </div>
-
-          <div className="md:col-span-7">
-            <h1
-              style={{ fontFamily: 'var(--font-brunson)' }}
-              className="text-6xl leading-[0.9] text-[#313030] uppercase md:text-8xl"
-            >
-              {aboutPage.heading}
-            </h1>
-            <p className="mt-6 text-xl font-light leading-relaxed text-[#313030]">
-              {aboutPage.lead}
-            </p>
-            <div className="mt-6 max-w-xl space-y-4 text-base font-light leading-relaxed text-[#313030]/85">
-              {aboutPage.bio.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <div className="mt-10">
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-[#313030] px-6 py-3 text-sm font-light tracking-[0.12em] text-[#313030] lowercase transition-colors hover:bg-[#313030] hover:text-[#FEF4E4]"
-              >
-                <span>get in touch</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {activePage === 'services' && (
         <div>

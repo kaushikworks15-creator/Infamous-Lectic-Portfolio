@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AboutPage } from './components/AboutPage';
 import { BackgroundBrushMarks } from './components/BackgroundBrushMarks';
 import { NawazHeader } from './components/NawazHeader';
 import { NawazLanding } from './components/NawazLanding';
@@ -44,6 +45,16 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   };
+
+  if (activePage === 'about') {
+    return (
+      <div className="min-h-screen overflow-x-hidden bg-[#FEF4E4] text-[#313030]">
+        <main id="main-content">
+          <AboutPage onNavigate={handleNavigate} />
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#FEF4E4] text-[#313030]">
