@@ -3,7 +3,9 @@ import { AboutPage } from './components/AboutPage';
 import { BackgroundBrushMarks } from './components/BackgroundBrushMarks';
 import { NawazHeader } from './components/NawazHeader';
 import { NawazLanding } from './components/NawazLanding';
+import { ServicesPage } from './components/ServicesPage';
 import { SubPages } from './components/SubPages';
+import { WorkPage } from './components/WorkPage';
 import type { PageId } from './data/nawazContent';
 
 const VALID_PAGES: PageId[] = [
@@ -48,9 +50,29 @@ export default function App() {
 
   if (activePage === 'about') {
     return (
-      <div className="min-h-screen overflow-x-hidden bg-[#FEF4E4] text-[#313030]">
+      <div className="min-h-screen overflow-x-clip bg-[#FEF4E4] text-[#313030]">
         <main id="main-content">
           <AboutPage onNavigate={handleNavigate} />
+        </main>
+      </div>
+    );
+  }
+
+  if (activePage === 'work') {
+    return (
+      <div className="min-h-screen overflow-x-clip bg-[#FEF4E4] text-[#313030]">
+        <main id="main-content">
+          <WorkPage onNavigate={handleNavigate} />
+        </main>
+      </div>
+    );
+  }
+
+  if (activePage === 'services') {
+    return (
+      <div className="min-h-screen overflow-x-clip bg-[#FEF4E4] text-[#313030]">
+        <main id="main-content">
+          <ServicesPage onNavigate={handleNavigate} />
         </main>
       </div>
     );

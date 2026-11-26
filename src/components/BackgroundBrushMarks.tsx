@@ -2,24 +2,17 @@ export function BackgroundBrushMarks() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+      className="pointer-events-none fixed inset-0 overflow-hidden select-none"
     >
       <svg
         viewBox="0 0 1440 1024"
         preserveAspectRatio="xMidYMid slice"
-        className="h-full w-full"
+        className="h-full w-full blur-[1.1px]"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <defs>
-          <filter id="brush-soft" x="-10%" y="-10%" width="120%" height="120%">
-            <feGaussianBlur stdDeviation="1.4" />
-          </filter>
-        </defs>
-
         <g
-          filter="url(#brush-soft)"
-          fill="#C7A62F"
-          fillOpacity="0.28"
+          fill="#E6B530"
+          fillOpacity="0.32"
           style={{ fontFamily: 'var(--font-drunk)', letterSpacing: '0.12em' }}
           fontSize="62"
         >

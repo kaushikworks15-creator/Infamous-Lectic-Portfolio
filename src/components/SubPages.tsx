@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { NAWAZ_CONTENT, type PageId } from '../data/nawazContent';
 import {
   buildInquirySubmission,
@@ -10,24 +10,16 @@ import {
 } from '../utils/contactValidation';
 
 interface SubPagesProps {
-  activePage: Exclude<PageId, 'home' | 'about'>;
+  activePage: Exclude<PageId, 'home' | 'about' | 'work' | 'services'>;
   onNavigate: (page: PageId) => void;
 }
 
 export function SubPages({ activePage, onNavigate }: SubPagesProps) {
   const {
     photographer,
-    servicesPage,
     testimonialsPage,
-    workPage,
     contactPage,
   } = NAWAZ_CONTENT;
-
-  const [lightboxImage, setLightboxImage] = useState<{
-    src: string;
-    alt: string;
-    title: string;
-  } | null>(null);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -75,39 +67,6 @@ export function SubPages({ activePage, onNavigate }: SubPagesProps) {
         </span>
       </div>
 
-      {activePage === 'services' && (
-        <div>
-          <h1
-            style={{ fontFamily: 'var(--font-brunson)' }}
-            className="text-6xl leading-[0.9] text-[#313030] uppercase md:text-8xl"
-          >
-            {servicesPage.heading}
-          </h1>
-          <p className="mt-4 text-sm font-light tracking-wide text-[#313030]/75">
-            {servicesPage.subtitle}
-          </p>
-
-          <div className="mt-12 divide-y divide-[#313030]/20 border-y border-[#313030]/20">
-            {servicesPage.items.map((item) => (
-              <div
-                key={item.number}
-                className="grid grid-cols-1 gap-4 py-7 md:grid-cols-12 md:items-baseline"
-              >
-                <span className="text-sm font-light text-[#313030]/70 tabular-nums md:col-span-2">
-                  {item.number}
-                </span>
-                <h2 className="text-2xl font-light text-[#313030] md:col-span-4">
-                  {item.title}
-                </h2>
-                <p className="text-base font-light text-[#313030]/85 md:col-span-6">
-                  {item.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
       {activePage === 'testimonials' && (
         <div>
           <h1
@@ -133,53 +92,6 @@ export function SubPages({ activePage, onNavigate }: SubPagesProps) {
                   {item.author}
                 </footer>
               </blockquote>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {activePage === 'work' && (
-        <div>
-          <h1
-            style={{ fontFamily: 'var(--font-brunson)' }}
-            className="text-6xl leading-[0.9] text-[#313030] uppercase md:text-8xl"
-          >
-            {workPage.heading}
-          </h1>
-          <p className="mt-4 text-sm font-light tracking-wide text-[#313030]/75">
-            {workPage.subtitle}
-          </p>
-
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-            {workPage.frames.map((frame) => (
-              <button
-                key={frame.id}
-                type="button"
-                onClick={() =>
-                  setLightboxImage({
-                    src: frame.image,
-                    alt: frame.alt,
-                    title: frame.title,
-                  })
-                }
-                className="group cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#313030]"
-              >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#E7DEC8]">
-                  <img
-                    src={frame.image}
-                    alt={frame.alt}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                </div>
-                <div className="mt-3 flex items-baseline justify-between border-b border-[#313030]/20 pb-3">
-                  <span className="text-xl font-light text-[#313030]">
-                    {frame.title}
-                  </span>
-                  <span className="text-xs tracking-wide text-[#313030]/70">
-                    {frame.category}
-                  </span>
-                </div>
-              </button>
             ))}
           </div>
         </div>
@@ -319,38 +231,6 @@ export function SubPages({ activePage, onNavigate }: SubPagesProps) {
                 </button>
               </form>
             )}
-          </div>
-        </div>
-      )}
-
-      {lightboxImage && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxImage.title}
-          onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#313030]/85 p-6"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] max-w-3xl bg-[#FEF4E4] p-4"
-          >
-            <button
-              type="button"
-              onClick={() => setLightboxImage(null)}
-              aria-label="Close image preview"
-              className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center bg-[#FEF4E4] text-[#313030]"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-            <img
-              src={lightboxImage.src}
-              alt={lightboxImage.alt}
-              className="max-h-[78vh] w-auto object-contain"
-            />
-            <p className="mt-2 text-sm font-light text-[#313030]">
-              {lightboxImage.title}
-            </p>
           </div>
         </div>
       )}

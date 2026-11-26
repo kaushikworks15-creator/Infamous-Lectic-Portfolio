@@ -33,6 +33,14 @@
 }
 
 @font-face {
+  font-family: "Gondens";
+  src: url("/fonts/Gondens-DEMO.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Signature";
   src: local("Signature");
   font-weight: normal;
@@ -45,6 +53,7 @@
   --font-geosans: "GeosansLight", "Jost", "Helvetica Neue", sans-serif;
   --font-drunk: "DrunkFonts", sans-serif;
   --font-coolvetica: "Coolvetica", "Jost", "Helvetica Neue", sans-serif;
+  --font-gondens: "Gondens", "Brunson", "Anton", sans-serif;
   --font-signature: "Signature", "Sacramento", cursive;
   --color-cream: #FEF4E4;
   --color-charcoal: #313030;

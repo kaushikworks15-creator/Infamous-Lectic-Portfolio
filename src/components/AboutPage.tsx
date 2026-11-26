@@ -80,12 +80,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </h2>
 
             <div className="mt-3 flex flex-col gap-0.5 text-[18px] leading-[1.38] font-light text-[#313030] md:text-[19px]">
-              <a
-                href={`tel:${photographer.phone.replace(/\s+/g, '')}`}
-                className="w-fit transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#313030]"
-              >
-                {photographer.phone}
-              </a>
+
               <a
                 href={photographer.instagramUrl}
                 target="_blank"
