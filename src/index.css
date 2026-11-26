@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Brunson";
+  src: url("/fonts/Brunson.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GeosansLight";
+  src: url("/fonts/GeosansLight.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DrunkFonts";
+  src: url("/fonts/DRUNKFONTS-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Signature";
+  src: local("Signature");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-brunson: "Brunson", "Anton", "Impact", sans-serif;
+  --font-geosans: "GeosansLight", "Jost", "Helvetica Neue", sans-serif;
+  --font-drunk: "DrunkFonts", sans-serif;
+  --font-signature: "Signature", "Sacramento", cursive;
+  --color-cream: #FEF4E4;
+  --color-charcoal: #313030;
+}
+
+@layer base {
+  html {
+    background-color: #FEF4E4;
+    color: #313030;
+    font-family: var(--font-geosans);
+    font-weight: 300;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: #FEF4E4;
+    color: #313030;
+    overflow-x: hidden;
+  }
+}
+
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: #313030;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-underline:hover::after,
+.nav-underline:focus-visible::after,
+.nav-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-underline::after {
+    transition: none;
+  }
+}
