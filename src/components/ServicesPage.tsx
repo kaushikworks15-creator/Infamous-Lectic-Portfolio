@@ -143,13 +143,13 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             return (
               <article
                 key={item.id}
-                className="flex min-h-[320px] flex-col justify-between bg-[#313030] px-[22px] pt-[16px] pb-[15px] text-[#FEF4E4] lg:min-h-[351px]"
+                className="group flex min-h-[320px] flex-col justify-between bg-[#313030] px-[22px] pt-[16px] pb-[15px] text-[#FEF4E4] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.018] motion-reduce:transition-none motion-reduce:hover:scale-100 lg:min-h-[351px]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
                     <h2
                       style={{ fontFamily: 'var(--font-coolvetica)' }}
-                      className="m-0 flex flex-col text-[clamp(2rem,3.6vw,52px)] leading-[0.9] font-normal tracking-[-0.025em] text-[#FEF4E4]"
+                      className="m-0 flex origin-top-left flex-col text-[clamp(2rem,3.6vw,52px)] leading-[0.9] font-normal tracking-[-0.025em] text-[#FEF4E4] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[0.92] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     >
                       <span>{item.titleLines[0]}</span>
                       <span>{item.titleLines[1]}</span>
@@ -172,12 +172,12 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                     </button>
                   </div>
 
-                  <p className="mt-[21px] max-w-[375px] whitespace-pre-line text-[16px] leading-[1.24] font-light text-[#FEF4E4] md:text-[17.5px]">
+                  <p className="mt-[21px] max-w-[375px] origin-top-left whitespace-pre-line text-[16px] leading-[1.24] font-light text-[#FEF4E4] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[0.94] motion-reduce:transition-none motion-reduce:group-hover:scale-100 md:text-[17.5px]">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-baseline justify-end gap-2.5">
+                <div className="mt-6 flex origin-bottom-right items-baseline justify-end gap-2.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[0.92] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                   <span className="text-[26px] leading-none font-light text-[#FEF4E4] md:text-[30px]">
                     Starting
                   </span>
@@ -206,13 +206,13 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   opacity: docEased,
                   transform: `translate3d(0, ${(1 - docEased) * 96}px, 0) scale(${0.93 + docEased * 0.07})`,
                 }}
-                className="flex min-h-[320px] flex-col justify-between bg-[#313030] px-[22px] pt-[16px] pb-[18px] text-[#FEF4E4] will-change-transform transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:min-h-[351px]"
+                className="group flex min-h-[320px] flex-col justify-between bg-[#313030] px-[22px] pt-[16px] pb-[18px] text-[#FEF4E4] will-change-transform transition-[transform,scale,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.018] motion-reduce:transition-none motion-reduce:hover:scale-100 lg:min-h-[351px]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
                     <h2
                       style={{ fontFamily: 'var(--font-coolvetica)' }}
-                      className="m-0 flex flex-col text-[clamp(2rem,3.6vw,52px)] leading-[0.9] font-normal tracking-[-0.025em] text-[#FEF4E4]"
+                      className="m-0 flex origin-top-left flex-col text-[clamp(2rem,3.6vw,52px)] leading-[0.9] font-normal tracking-[-0.025em] text-[#FEF4E4] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[0.92] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     >
                       <span>{documentaryItem.titleLines[0]}</span>
                       <span>{documentaryItem.titleLines[1]}</span>
@@ -235,12 +235,12 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                     </button>
                   </div>
 
-                  <p className="mt-[21px] max-w-[360px] text-[16px] leading-[1.24] font-light text-[#FEF4E4] md:text-[17.5px]">
+                  <p className="mt-[21px] max-w-[360px] origin-top-left text-[16px] leading-[1.24] font-light text-[#FEF4E4] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[0.94] motion-reduce:transition-none motion-reduce:group-hover:scale-100 md:text-[17.5px]">
                     {documentaryItem.description}
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-baseline justify-end">
+                <div className="mt-6 flex origin-bottom-right items-baseline justify-end transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[0.92] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
                   <span
                     style={{ fontFamily: 'var(--font-coolvetica)' }}
                     className="text-[46px] leading-[0.82] font-normal tracking-[-0.02em] text-[#FEF4E4] md:text-[52px]"
@@ -300,11 +300,11 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 opacity: extrasEased,
                 transform: `translate3d(0, ${(1 - extrasEased) * 116}px, 0) scale(${0.93 + extrasEased * 0.07})`,
               }}
-              className="min-h-[600px] bg-[#313030] px-[22px] pt-[18px] pb-[32px] text-[#FEF4E4] will-change-transform transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:min-h-[778px]"
+              className="group min-h-[600px] bg-[#313030] px-[22px] pt-[18px] pb-[32px] text-[#FEF4E4] will-change-transform transition-[transform,scale,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.018] motion-reduce:transition-none motion-reduce:hover:scale-100 lg:min-h-[778px]"
             >
               <h2
                 style={{ fontFamily: 'var(--font-coolvetica)' }}
-                className="m-0 flex flex-col text-[clamp(2rem,3.6vw,52px)] leading-[0.9] font-normal tracking-[-0.025em] text-[#FEF4E4]"
+                className="m-0 flex origin-top-left flex-col text-[clamp(2rem,3.6vw,52px)] leading-[0.9] font-normal tracking-[-0.025em] text-[#FEF4E4] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[0.92] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               >
                 <span>{extrasCard.titleLines[0]}</span>
                 <span>{extrasCard.titleLines[1]}</span>
@@ -315,7 +315,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   opacity: extrasBodyEased,
                   transform: `translate3d(0, ${(1 - extrasBodyEased) * 28}px, 0)`,
                 }}
-                className="mt-[34px] max-w-[395px] text-[16px] leading-[1.24] font-light text-[#FEF4E4] will-change-transform transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:text-[17px]"
+                className="mt-[34px] max-w-[395px] origin-top-left text-[16px] leading-[1.24] font-light text-[#FEF4E4] will-change-transform transition-[transform,scale,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[0.94] motion-reduce:transition-none motion-reduce:group-hover:scale-100 md:text-[17px]"
               >
                 {extrasCard.description}
               </p>
