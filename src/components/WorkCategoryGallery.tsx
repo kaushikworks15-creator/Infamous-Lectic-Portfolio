@@ -26,12 +26,12 @@ export function WorkCategoryGallery({
       className="min-h-screen w-full bg-[#FEF4E4] text-[#313030]"
     >
       {/* Full-width charcoal top bar matching Desktop 4, 5, 6, 7 */}
-      <div className="h-[72px] w-full bg-[#313030] md:h-[100px]">
-        <div className="mx-auto flex h-full max-w-[1440px] items-center px-6 md:px-[7.36%]">
+      <div className="sticky top-0 z-30 h-[58px] w-full bg-[#313030] md:static md:h-[100px]">
+        <div className="mx-auto flex h-full max-w-[1440px] items-center px-5 md:px-[7.36%]">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex cursor-pointer items-center text-[20px] leading-none font-light text-[#FEF4E4] transition-opacity duration-200 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEF4E4] md:text-[24px]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center text-[19px] leading-none font-light text-[#FEF4E4] transition-opacity duration-200 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEF4E4] md:min-h-0 md:text-[24px]"
           >
             Back
           </button>
@@ -143,7 +143,7 @@ export function WorkCategoryGallery({
               <img
                 src={frame.image}
                 alt={frame.alt}
-                className="h-auto w-full object-cover"
+                className="h-auto max-h-[460px] w-full object-cover object-top"
               />
             </button>
           ))}
@@ -156,17 +156,17 @@ export function WorkCategoryGallery({
           aria-modal="true"
           aria-label={lightboxImage.title}
           onClick={onCloseLightbox}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#313030]/90 p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#313030]/90 p-3 sm:p-6"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative max-h-[90vh] max-w-4xl bg-[#FEF4E4] p-4"
+            className="relative max-h-[90vh] max-w-4xl bg-[#FEF4E4] p-2.5 sm:p-4"
           >
             <button
               type="button"
               onClick={onCloseLightbox}
               aria-label="Close image preview"
-              className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 cursor-pointer items-center justify-center bg-[#FEF4E4] text-[#313030]"
+              className="absolute top-3 right-3 z-10 inline-flex h-11 w-11 cursor-pointer items-center justify-center bg-[#313030] text-[#FEF4E4] shadow-md"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>

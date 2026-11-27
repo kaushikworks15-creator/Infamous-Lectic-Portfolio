@@ -27,8 +27,8 @@ export function NawazHeader({ activePage, onNavigate }: NawazHeaderProps) {
   };
 
   return (
-    <header className="relative z-30 w-full pl-1 pr-4 pt-1 pb-2 md:pl-1.5 md:pr-6 md:pt-1 lg:pr-8">
-      <div className="flex w-full items-start justify-between gap-8">
+    <header className="relative z-30 w-full px-5 pt-3 pb-2 md:pl-1.5 md:pr-6 md:pt-1 lg:pr-8">
+      <div className="flex w-full items-center justify-between gap-4 md:items-start md:gap-8">
         <a
           href="#home"
           onClick={(event) => {
@@ -36,7 +36,7 @@ export function NawazHeader({ activePage, onNavigate }: NawazHeaderProps) {
             handleSelect('home');
           }}
           aria-label="Nawaz — Return to landing page"
-          className="inline-flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#313030]"
+          className="inline-flex min-h-[44px] shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#313030] md:min-h-0"
         >
           <NawazSignature className="h-[25px] w-auto" />
         </a>
@@ -78,7 +78,7 @@ export function NawazHeader({ activePage, onNavigate }: NawazHeaderProps) {
           aria-expanded={mobileMenuOpen}
           aria-controls="nawaz-mobile-nav"
           aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-          className="inline-flex h-11 w-11 items-center justify-center text-[#313030] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#313030] md:hidden"
+          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-[#313030] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#313030] md:hidden"
         >
           {mobileMenuOpen ? (
             <X className="h-6 w-6" aria-hidden="true" />
@@ -92,26 +92,34 @@ export function NawazHeader({ activePage, onNavigate }: NawazHeaderProps) {
         <nav
           id="nawaz-mobile-nav"
           aria-label="Mobile navigation"
-          className="mt-4 border-t border-[#313030]/20 bg-[#FEF4E4]/98 py-4 md:hidden"
+          className="mt-2 border-y border-[#313030]/20 bg-[#FEF4E4]/98 py-3 md:hidden"
         >
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col divide-y divide-[#313030]/10">
             <button
               type="button"
               onClick={() => handleSelect('about')}
-              className="flex min-h-[46px] w-full items-center justify-between py-2 text-left text-lg font-light tracking-wide text-[#313030]"
+              className="flex min-h-[48px] w-full cursor-pointer items-center justify-between py-2 text-left text-lg font-light tracking-[0.04em] text-[#313030]"
             >
-              <span>About me</span>
+              <span>about me</span>
             </button>
-            {NAWAZ_CONTENT.navigation.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleSelect(item.id)}
-                className="flex min-h-[46px] w-full items-center justify-between py-2 text-left text-lg font-light tracking-wide text-[#313030] lowercase"
-              >
-                <span>{item.label}</span>
-              </button>
-            ))}
+            {NAWAZ_CONTENT.navigation.map((item) => {
+              const isActive = activePage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleSelect(item.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex min-h-[48px] w-full cursor-pointer items-center justify-between py-2 text-left text-lg tracking-[0.04em] text-[#313030] lowercase ${
+                    isActive
+                      ? 'font-semibold underline decoration-[#313030] underline-offset-4'
+                      : 'font-light'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
           </div>
         </nav>
       )}

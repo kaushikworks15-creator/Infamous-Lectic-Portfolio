@@ -115,35 +115,42 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
     >
       <BackgroundBrushMarks />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 pt-[27px] pb-24 md:pr-[85px] md:pl-[75px]">
-        {/* Sticky yellow Back button (left) & Brunson SERVICES header (right) */}
-        <div className="sticky top-[27px] z-30 w-fit">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 pt-0 pb-16 md:px-10 lg:px-[75px] lg:pt-[27px] lg:pr-[85px] lg:pb-24">
+        {/* Sticky cream bar on mobile/tablet so Back never covers scrolled card text; sticky floating Back + 80px SERVICES on desktop */}
+        <div className="sticky top-0 z-30 -mx-5 flex items-center justify-between border-b border-[#313030]/10 bg-[#FEF4E4]/95 px-5 py-3 backdrop-blur-xs md:-mx-10 md:px-10 lg:top-[27px] lg:mx-0 lg:w-fit lg:border-b-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="inline-flex h-[32px] w-[64px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] bg-[#D6B540] text-[22px] leading-none font-light text-[#313030] shadow-[0_2px_4px_rgba(0,0,0,0.22)] transition-transform duration-200 ease-out hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#313030] motion-reduce:transition-none motion-reduce:hover:scale-100"
+            className="inline-flex h-[36px] min-w-[64px] shrink-0 cursor-pointer items-center justify-center rounded-[6px] bg-[#D6B540] px-2.5 text-[18px] leading-none font-light text-[#313030] shadow-[0_2px_4px_rgba(0,0,0,0.22)] transition-transform duration-200 ease-out hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#313030] motion-reduce:transition-none motion-reduce:hover:scale-100 lg:h-[32px] lg:w-[64px] lg:px-0 lg:text-[22px]"
           >
             Back
           </button>
-        </div>
 
-        <div className="-mt-[32px] flex justify-end">
           <h1
             style={{ fontFamily: 'var(--font-brunson)' }}
-            className="m-0 pt-[2px] text-right text-[48px] leading-[0.78] font-normal tracking-normal text-[#313030] uppercase md:text-[80px]"
+            className="m-0 pt-[2px] text-right text-[42px] leading-[0.78] font-normal tracking-normal text-[#313030] uppercase md:text-[56px] lg:hidden"
+          >
+            SERVICES
+          </h1>
+        </div>
+
+        <div className="-mt-[32px] hidden justify-end lg:flex">
+          <h1
+            style={{ fontFamily: 'var(--font-brunson)' }}
+            className="m-0 pt-[2px] text-right text-[80px] leading-[0.78] font-normal tracking-normal text-[#313030] uppercase"
           >
             SERVICES
           </h1>
         </div>
 
         {/* First Fold: 2x2 Dark Charcoal Services Grid matching Desktop 9 */}
-        <div className="mt-10 grid grid-cols-1 gap-x-[51px] gap-y-[50px] lg:mt-[134px] lg:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-2 md:gap-7 lg:mt-[134px] lg:gap-x-[51px] lg:gap-y-[50px]">
           {items.map((item) => {
             const fullTitle = `${item.titleLines[0]} ${item.titleLines[1]}`;
             return (
               <article
                 key={item.id}
-                className="group flex min-h-[320px] flex-col justify-between bg-[#313030] px-[22px] pt-[16px] pb-[15px] text-[#FEF4E4] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.018] motion-reduce:transition-none motion-reduce:hover:scale-100 lg:min-h-[351px]"
+                className="group flex min-h-[245px] flex-col justify-between bg-[#313030] px-5 pt-4 pb-4 text-[#FEF4E4] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.018] motion-reduce:transition-none motion-reduce:hover:scale-100 md:min-h-[290px] lg:min-h-[351px] lg:px-[22px] lg:pt-[16px] lg:pb-[15px]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
@@ -196,7 +203,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         {/* Scrolled Section (Desktop - 10): Smart-Animate bidirectional scroll reveal & reverse */}
         <div
           aria-label="Documentary Photography and Additional Extras"
-          className="mt-28 grid grid-cols-1 items-start gap-x-[51px] gap-y-12 pt-10 md:mt-36 lg:grid-cols-2"
+          className="mt-12 grid grid-cols-1 items-start gap-7 pt-2 md:mt-20 md:grid-cols-2 lg:mt-36 lg:gap-x-[51px] lg:gap-y-12 lg:pt-10"
         >
           {/* Left Column: Documentary Photography card + MORE SERVICES SOON . */}
           <div>
@@ -206,7 +213,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   opacity: docEased,
                   transform: `translate3d(0, ${(1 - docEased) * 96}px, 0) scale(${0.93 + docEased * 0.07})`,
                 }}
-                className="group flex min-h-[320px] flex-col justify-between bg-[#313030] px-[22px] pt-[16px] pb-[18px] text-[#FEF4E4] will-change-transform transition-[transform,scale,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.018] motion-reduce:transition-none motion-reduce:hover:scale-100 lg:min-h-[351px]"
+                className="group flex min-h-[245px] flex-col justify-between bg-[#313030] px-5 pt-4 pb-4 text-[#FEF4E4] will-change-transform transition-[transform,scale,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.018] motion-reduce:transition-none motion-reduce:hover:scale-100 md:min-h-[290px] lg:min-h-[351px] lg:px-[22px] lg:pt-[16px] lg:pb-[18px]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
@@ -251,7 +258,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               </article>
             </div>
 
-            <div ref={moreHeadingRef} className="mt-12 md:mt-[55px]">
+            <div ref={moreHeadingRef} className="mt-8 md:mt-10 lg:mt-[55px]">
               <h2
                 style={{ fontFamily: 'var(--font-coolvetica)' }}
                 className="m-0 flex flex-col text-[#141414] uppercase select-none"
@@ -262,7 +269,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       opacity: moreLine1,
                       transform: `translate3d(0, ${(1 - moreLine1) * 100}%, 0)`,
                     }}
-                    className="block text-[clamp(3.2rem,6.4vw,92px)] leading-[0.84] font-normal tracking-[-0.03em] will-change-transform transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                    className="block text-[clamp(2.85rem,13vw,4.5rem)] leading-[0.84] font-normal tracking-[-0.03em] will-change-transform transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:text-[clamp(2.85rem,5.8vw,92px)] lg:text-[clamp(3.2rem,6.4vw,92px)]"
                   >
                     {moreSoonLines[0]}
                   </span>
@@ -273,7 +280,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       opacity: moreLine2,
                       transform: `translate3d(0, ${(1 - moreLine2) * 100}%, 0)`,
                     }}
-                    className="block text-[clamp(3.2rem,6.4vw,92px)] leading-[0.84] font-normal tracking-[-0.03em] will-change-transform transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                    className="block text-[clamp(2.85rem,13vw,4.5rem)] leading-[0.84] font-normal tracking-[-0.03em] will-change-transform transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:text-[clamp(2.85rem,5.8vw,92px)] lg:text-[clamp(3.2rem,6.4vw,92px)]"
                   >
                     {moreSoonLines[1]}
                   </span>
@@ -284,7 +291,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                       opacity: moreLine3,
                       transform: `translate3d(0, ${(1 - moreLine3) * 100}%, 0)`,
                     }}
-                    className="block text-[clamp(3.2rem,6.4vw,92px)] leading-[0.84] font-normal tracking-[-0.03em] will-change-transform transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                    className="block text-[clamp(2.85rem,13vw,4.5rem)] leading-[0.84] font-normal tracking-[-0.03em] will-change-transform transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:text-[clamp(2.85rem,5.8vw,92px)] lg:text-[clamp(3.2rem,6.4vw,92px)]"
                   >
                     {moreSoonLines[2]}
                   </span>
@@ -300,7 +307,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 opacity: extrasEased,
                 transform: `translate3d(0, ${(1 - extrasEased) * 116}px, 0) scale(${0.93 + extrasEased * 0.07})`,
               }}
-              className="group min-h-[600px] bg-[#313030] px-[22px] pt-[18px] pb-[32px] text-[#FEF4E4] will-change-transform transition-[transform,scale,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.018] motion-reduce:transition-none motion-reduce:hover:scale-100 lg:min-h-[778px]"
+              className="group min-h-0 bg-[#313030] px-5 pt-4 pb-6 text-[#FEF4E4] will-change-transform transition-[transform,scale,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.018] motion-reduce:transition-none motion-reduce:hover:scale-100 lg:min-h-[778px] lg:px-[22px] lg:pt-[18px] lg:pb-[32px]"
             >
               <h2
                 style={{ fontFamily: 'var(--font-coolvetica)' }}
@@ -315,7 +322,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   opacity: extrasBodyEased,
                   transform: `translate3d(0, ${(1 - extrasBodyEased) * 28}px, 0)`,
                 }}
-                className="mt-[34px] max-w-[395px] origin-top-left text-[16px] leading-[1.24] font-light text-[#FEF4E4] will-change-transform transition-[transform,scale,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[0.94] motion-reduce:transition-none motion-reduce:group-hover:scale-100 md:text-[17px]"
+                className="mt-5 max-w-[395px] origin-top-left text-[15.5px] leading-[1.32] font-light text-[#FEF4E4] will-change-transform transition-[transform,scale,opacity] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[0.94] motion-reduce:transition-none motion-reduce:group-hover:scale-100 md:text-[17px] md:leading-[1.24] lg:mt-[34px]"
               >
                 {extrasCard.description}
               </p>

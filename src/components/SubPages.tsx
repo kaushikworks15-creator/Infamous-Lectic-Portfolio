@@ -51,8 +51,8 @@ export function SubPages({ activePage, onNavigate }: SubPagesProps) {
   };
 
   return (
-    <section className="relative z-10 mx-auto min-h-[calc(100vh-88px)] max-w-[1440px] px-6 pt-8 pb-16 md:px-10 lg:px-12">
-      <div className="mb-10 flex items-center justify-between border-b border-[#313030]/15 pb-4">
+    <section className="relative z-10 mx-auto min-h-[calc(100vh-88px)] max-w-[1440px] px-5 pt-4 pb-14 md:px-10 md:pt-8 lg:px-12 lg:pb-16">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#313030]/15 pb-3.5 md:mb-10 md:pb-4">
         <button
           type="button"
           onClick={() => onNavigate('home')}
@@ -62,7 +62,7 @@ export function SubPages({ activePage, onNavigate }: SubPagesProps) {
           <span>back to landing</span>
         </button>
 
-        <span className="text-xs tracking-[0.16em] text-[#313030]/70 uppercase">
+        <span className="text-[11px] tracking-[0.14em] text-[#313030]/70 uppercase md:text-xs md:tracking-[0.16em]">
           {photographer.fullName} · {photographer.tagline}
         </span>
       </div>
@@ -71,24 +71,24 @@ export function SubPages({ activePage, onNavigate }: SubPagesProps) {
         <div>
           <h1
             style={{ fontFamily: 'var(--font-brunson)' }}
-            className="text-6xl leading-[0.9] text-[#313030] uppercase md:text-8xl"
+            className="text-5xl leading-[0.9] text-[#313030] uppercase md:text-8xl"
           >
             {testimonialsPage.heading}
           </h1>
-          <p className="mt-4 text-sm font-light tracking-wide text-[#313030]/75">
+          <p className="mt-3 text-sm font-light tracking-wide text-[#313030]/75 md:mt-4">
             {testimonialsPage.subtitle}
           </p>
 
-          <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-8 md:mt-12 md:grid-cols-2 md:gap-10">
             {testimonialsPage.items.map((item) => (
               <blockquote
                 key={item.author}
-                className="m-0 border-t border-[#313030]/25 pt-6"
+                className="m-0 border-t border-[#313030]/25 pt-5 md:pt-6"
               >
-                <p className="text-2xl font-light leading-relaxed text-[#313030]">
+                <p className="text-xl leading-relaxed font-light text-[#313030] md:text-2xl">
                   &ldquo;{item.quote}&rdquo;
                 </p>
-                <footer className="mt-5 text-sm font-light tracking-wide text-[#313030]/75">
+                <footer className="mt-4 text-sm font-light tracking-wide text-[#313030]/75 md:mt-5">
                   {item.author}
                 </footer>
               </blockquote>
@@ -98,11 +98,11 @@ export function SubPages({ activePage, onNavigate }: SubPagesProps) {
       )}
 
       {activePage === 'contact' && (
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5">
             <h1
               style={{ fontFamily: 'var(--font-brunson)' }}
-              className="text-6xl leading-[0.9] text-[#313030] uppercase md:text-8xl"
+              className="text-5xl leading-[0.9] text-[#313030] uppercase md:text-8xl"
             >
               {contactPage.heading}
             </h1>
@@ -224,7 +224,7 @@ export function SubPages({ activePage, onNavigate }: SubPagesProps) {
 
                 <button
                   type="submit"
-                  className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 bg-[#313030] px-7 py-3 text-sm font-light tracking-[0.12em] text-[#FEF4E4] lowercase transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 bg-[#313030] px-7 py-3 text-sm font-light tracking-[0.12em] text-[#FEF4E4] lowercase transition-opacity hover:opacity-90 sm:w-auto"
                 >
                   <span>send inquiry</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
