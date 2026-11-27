@@ -110,3 +110,41 @@
     transition: none;
   }
 }
+
+@keyframes rate-card-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  70%,
+  100% {
+    transform: scale(1.08, 1.24);
+    opacity: 0;
+  }
+}
+
+@keyframes rate-card-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  42%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.animate-rate-card-ring {
+  animation: rate-card-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-rate-card-sheen {
+  animation: rate-card-sheen 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rate-card-ring,
+  .animate-rate-card-sheen {
+    animation: none;
+  }
+}
+

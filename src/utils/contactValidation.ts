@@ -30,17 +30,21 @@ export function validateContactForm(
   const trimmedEmail = input.email.trim();
   const trimmedDetails = input.projectDetails.trim();
 
-  if (trimmedName.length < 2) {
+  if (!trimmedName) {
+    errors.name = 'Name is required.';
+  } else if (trimmedName.length < 2) {
     errors.name = 'Please enter your full name (at least 2 characters).';
   }
 
   if (!trimmedEmail) {
-    errors.email = 'Please provide an email address so we can reply.';
+    errors.email = 'Email is required.';
   } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
     errors.email = 'Please enter a valid email address (e.g. name@studio.com).';
   }
 
-  if (trimmedDetails.length < 15) {
+  if (!trimmedDetails) {
+    errors.projectDetails = 'Project details are required.';
+  } else if (trimmedDetails.length < 15) {
     errors.projectDetails =
       'Please share a brief overview of your project (at least 15 characters).';
   }

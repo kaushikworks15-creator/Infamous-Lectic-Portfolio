@@ -1,13 +1,6 @@
-import { type FormEvent, useState } from 'react';
-import { ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { type FormEvent, useRef, useState } from 'react';
+import { ArrowLeft, ArrowUpRight, Download } from 'lucide-react';
 import { NAWAZ_CONTENT, type PageId } from '../data/nawazContent';
-import {
-  buildInquirySubmission,
-  type ContactValidationErrors,
-  hasValidationErrors,
-  type InquirySubmission,
-  validateContactForm,
-} from '../utils/contactValidation';
 
 interface SubPagesProps {
   activePage: Exclude<PageId, 'home' | 'about' | 'work' | 'services'>;
@@ -24,30 +17,11 @@ export function SubPages({ activePage, onNavigate }: SubPagesProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [projectDetails, setProjectDetails] = useState('');
-  const [errors, setErrors] = useState<ContactValidationErrors>({});
-  const [submitted, setSubmitted] = useState<InquirySubmission | null>(null);
+  const instagramLinkRef = useRef<HTMLAnchorElement>(null);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const validation = validateContactForm({
-      name,
-      email,
-      packageInterest: 'Photography Inquiry',
-      projectDetails,
-    });
-    if (hasValidationErrors(validation)) {
-      setErrors(validation);
-      return;
-    }
-    setErrors({});
-    setSubmitted(
-      buildInquirySubmission({
-        name,
-        email,
-        packageInterest: 'Photography Inquiry',
-        projectDetails,
-      })
-    );
+    instagramLinkRef.current?.click();
   };
 
   return (
@@ -115,122 +89,112 @@ export function SubPages({ activePage, onNavigate }: SubPagesProps) {
             >
               {photographer.email}
             </a>
+
+            <div className="mt-7">
+              <div className="relative inline-flex w-full sm:w-auto">
+                <span
+                  aria-hidden="true"
+                  className="animate-rate-card-ring pointer-events-none absolute inset-0 rounded-[4px] border-2 border-[#D6B540]"
+                />
+                <a
+                  href={contactPage.rateCard.href}
+                  download={contactPage.rateCard.downloadName}
+                  className="group relative inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-[4px] bg-[#D6B540] px-6 py-3 text-sm font-normal tracking-[0.1em] text-[#313030] lowercase shadow-[0_4px_14px_rgba(214,181,64,0.35)] transition-[transform,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-[#E5C44E] hover:shadow-[0_8px_22px_rgba(214,181,64,0.5)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#313030] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100 sm:w-auto"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="animate-rate-card-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#FEF4E4]/55 to-transparent"
+                  />
+                  <Download
+                    className="relative z-10 h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+                    aria-hidden="true"
+                  />
+                  <span className="relative z-10">{contactPage.rateCard.label}</span>
+                </a>
+              </div>
+            </div>
           </div>
 
           <div className="md:col-span-7">
-            {submitted ? (
-              <div
-                role="status"
-                aria-live="polite"
-                className="border border-[#313030] p-8"
+            <div
+              role="note"
+              style={{ fontFamily: 'var(--font-geosans)' }}
+              className="mb-6 border border-[#313030]/25 bg-[#D6B540]/12 px-4 py-3.5 text-sm leading-relaxed font-light text-[#313030]"
+            >
+              The send inquiry system is temporarily shut off due to technical
+              problems. Clicking send inquiry will redirect you to Nawaz&apos;s
+              Instagram page (
+              <a
+                href={photographer.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 transition-opacity hover:opacity-70"
               >
-                <div className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 text-[#313030]" aria-hidden="true" />
-                  <div>
-                    <p className="text-xs tracking-widest text-[#313030]/70 uppercase">
-                      {submitted.id}
-                    </p>
-                    <h2 className="mt-2 text-2xl font-light text-[#313030]">
-                      Thank you, {submitted.name}.
-                    </h2>
-                    <p className="mt-2 text-sm font-light text-[#313030]/85">
-                      Your message has been logged for {submitted.email}.
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setName('');
-                    setEmail('');
-                    setProjectDetails('');
-                    setSubmitted(null);
-                  }}
-                  className="mt-6 min-h-[42px] cursor-pointer border border-[#313030] px-5 py-2 text-xs tracking-widest text-[#313030] lowercase hover:bg-[#313030] hover:text-[#FEF4E4]"
+                {photographer.instagramHandle}
+              </a>
+              ).
+            </div>
+
+            <form onSubmit={handleSubmit} noValidate className="space-y-6">
+              <div>
+                <label
+                  htmlFor="nawaz-contact-name"
+                  className="block text-xs tracking-[0.14em] text-[#313030] uppercase"
                 >
-                  send another message
-                </button>
+                  Name <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="nawaz-contact-name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="mt-2 w-full border-b border-[#313030]/35 bg-transparent py-2.5 text-base font-light text-[#313030] focus:border-[#313030] focus:outline-none"
+                />
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                <div>
-                  <label
-                    htmlFor="nawaz-contact-name"
-                    className="block text-xs tracking-[0.14em] text-[#313030] uppercase"
-                  >
-                    Name
-                  </label>
-                  <input
-                    id="nawaz-contact-name"
-                    type="text"
-                    value={name}
-                    onChange={(e) => {
-                      setName(e.target.value);
-                      if (errors.name) setErrors((p) => ({ ...p, name: undefined }));
-                    }}
-                    className="mt-2 w-full border-b border-[#313030]/35 bg-transparent py-2.5 text-base font-light text-[#313030] focus:border-[#313030] focus:outline-none"
-                  />
-                  {errors.name && (
-                    <p className="mt-1.5 text-xs text-[#8B1E1E]">{errors.name}</p>
-                  )}
-                </div>
 
-                <div>
-                  <label
-                    htmlFor="nawaz-contact-email"
-                    className="block text-xs tracking-[0.14em] text-[#313030] uppercase"
-                  >
-                    Email
-                  </label>
-                  <input
-                    id="nawaz-contact-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
-                    }}
-                    className="mt-2 w-full border-b border-[#313030]/35 bg-transparent py-2.5 text-base font-light text-[#313030] focus:border-[#313030] focus:outline-none"
-                  />
-                  {errors.email && (
-                    <p className="mt-1.5 text-xs text-[#8B1E1E]">{errors.email}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="nawaz-contact-details"
-                    className="block text-xs tracking-[0.14em] text-[#313030] uppercase"
-                  >
-                    Project Details
-                  </label>
-                  <textarea
-                    id="nawaz-contact-details"
-                    rows={4}
-                    value={projectDetails}
-                    onChange={(e) => {
-                      setProjectDetails(e.target.value);
-                      if (errors.projectDetails)
-                        setErrors((p) => ({ ...p, projectDetails: undefined }));
-                    }}
-                    className="mt-2 w-full border-b border-[#313030]/35 bg-transparent py-2.5 text-base font-light text-[#313030] focus:border-[#313030] focus:outline-none"
-                  />
-                  {errors.projectDetails && (
-                    <p className="mt-1.5 text-xs text-[#8B1E1E]">
-                      {errors.projectDetails}
-                    </p>
-                  )}
-                </div>
-
-                <button
-                  type="submit"
-                  className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 bg-[#313030] px-7 py-3 text-sm font-light tracking-[0.12em] text-[#FEF4E4] lowercase transition-opacity hover:opacity-90 sm:w-auto"
+              <div>
+                <label
+                  htmlFor="nawaz-contact-email"
+                  className="block text-xs tracking-[0.14em] text-[#313030] uppercase"
                 >
-                  <span>send inquiry</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </form>
-            )}
+                  Email <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="nawaz-contact-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="mt-2 w-full border-b border-[#313030]/35 bg-transparent py-2.5 text-base font-light text-[#313030] focus:border-[#313030] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="nawaz-contact-details"
+                  className="block text-xs tracking-[0.14em] text-[#313030] uppercase"
+                >
+                  Project Details <span aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="nawaz-contact-details"
+                  rows={4}
+                  value={projectDetails}
+                  onChange={(e) => setProjectDetails(e.target.value)}
+                  className="mt-2 w-full border-b border-[#313030]/35 bg-transparent py-2.5 text-base font-light text-[#313030] focus:border-[#313030] focus:outline-none"
+                />
+              </div>
+
+              <a
+                ref={instagramLinkRef}
+                href={photographer.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 bg-[#313030] px-7 py-3 text-sm font-light tracking-[0.12em] text-[#FEF4E4] lowercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#313030] sm:w-auto"
+              >
+                <span>send inquiry</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </form>
           </div>
         </div>
       )}

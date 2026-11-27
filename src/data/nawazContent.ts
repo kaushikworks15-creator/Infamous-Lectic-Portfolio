@@ -295,5 +295,10 @@ export const NAWAZ_CONTENT = {
   contactPage: {
     heading: 'contact',
     subtitle: 'Bookings, collaborations, and print inquiries.',
+    rateCard: {
+      label: 'Download Rate Card',
+      href: '/assets/aistudio/Infamous_Lectic___Photography_Rate_Card_dbd072fe.pdf',
+      downloadName: 'Infamous-Lectic-Photography-Rate-Card.pdf',
+    },
   },
 };
